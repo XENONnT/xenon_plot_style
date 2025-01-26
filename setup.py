@@ -23,7 +23,7 @@ setuptools.setup(name='xenonnt_plot_style',
                  ],
                  python_requires=">=3.6",
                  packages=setuptools.find_packages(),
-                 package_data={'xenon_plot_style': ['xenon_plot_style/styles/*', 'xenon_plot_style/img/*', 'xenon_plot_style/logos/*']},
+                 package_data={'': ['styles/*', 'img/*', 'logos/*']},
                  include_package_data=True,
                  scripts=[],
                  classifiers=[
