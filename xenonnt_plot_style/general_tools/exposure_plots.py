@@ -20,6 +20,7 @@ class ScienceRunExposure():
         'ambe': 'darkblue',
         'ar-37': 'purple',
         'led': 'gray',
+        'neutron': 'darkgreen',
     }
 
     labels={
@@ -33,6 +34,7 @@ class ScienceRunExposure():
         'ambe': 'AmBe',
         'ar-37': '$^{37}\\rm{Ar}$',
         'led': 'LED',
+        'neutron': 'NG',
     }
 
     def __init__(self, axis=None, **kwargs):
