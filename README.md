@@ -11,7 +11,8 @@ git clone git@github.com:XENONnT/xenon_plot_style.git
 
 2. Install the package via:
 ```
-pip install xenon_plot_style
+cd xenon_plot_style
+pip install .
 ```
 
 or adding the option `pip install -e ...` if you want to make modifications. 
