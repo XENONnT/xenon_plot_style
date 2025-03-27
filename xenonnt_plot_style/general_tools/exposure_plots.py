@@ -123,19 +123,35 @@ class ScienceRunExposure():
                 facecolor='k', alpha=0.3
             )
 
-    def add_exposure(self, df_runs: pd.DataFrame, label=None, **kwargs):
+    def add_exposure(self, df_runs: pd.DataFrame, label=None, final_date=None, **kwargs):
         """Adds exposure of given DataFrame using specified label.
+        
+        Parameters:
+        - df_runs: DataFrame with 'end' and 'livetime' columns
+        - label: optional label for the legend
+        - final_date: optional datetime (or string) to extend the exposure curve flat
         """
-        _end_dtype_is_string = type(df_runs['end'].values[0]) is str
-        if _end_dtype_is_string:
+        # Convert string to datetime if needed
+        if isinstance(df_runs['end'].values[0], str):
             df_runs['end'] = pd.to_datetime(df_runs['end'])
+
         _df_sorted = df_runs.sort_values('end')
         livetime = pd.to_timedelta(_df_sorted['livetime'])
-        livetime = [lt.to_timedelta64().astype(np.int64)/10**9 for lt in livetime]
+        livetime = [lt.to_timedelta64().astype(np.int64)/1e9 for lt in livetime]  # in seconds
+
+        exposure_days = np.cumsum(livetime) / (3600 * 24)
+        dates = _df_sorted['end'].tolist()
+
+        # If final_date is given, extend the exposure flat to that date
+        if final_date is not None:
+            final_date = pd.to_datetime(final_date)
+            last_date = dates[-1]
+            if final_date > last_date:
+                dates.append(final_date)
+                exposure_days = np.append(exposure_days, exposure_days[-1])  # Flat extension
+
         total_time = np.sum(livetime)
         if label:
-            label=label=f'{label}{total_time/3600/24:.1f} d'
-        self.axis.plot(
-            _df_sorted['end'],
-            np.cumsum(livetime)/3600/24,
-            label=label, **kwargs)
+            label = f'{label}{total_time/3600/24:.1f} d'
+
+        self.axis.plot(dates, exposure_days, label=label, **kwargs)
