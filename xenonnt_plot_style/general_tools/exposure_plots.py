@@ -21,6 +21,7 @@ class ScienceRunExposure():
         'ar-37': 'purple',
         'led': 'gray',
         'neutron': 'darkgreen',
+        'bkg_w_high_kr': '#008080',
     }
 
     labels={
@@ -35,6 +36,7 @@ class ScienceRunExposure():
         'ar-37': '$^{37}\\rm{Ar}$',
         'led': 'LED',
         'neutron': 'NG',
+        'bkg_w_high_kr': 'high-$^{85}\\rm{Kr}$\nscience data',
     }
 
     def __init__(self, axis=None, **kwargs):
