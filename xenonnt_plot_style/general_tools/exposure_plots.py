@@ -36,7 +36,7 @@ class ScienceRunExposure():
         'ar-37': '$^{37}\\rm{Ar}$',
         'led': 'LED',
         'neutron': 'NG',
-        'bkg_w_high_kr': 'high-$^{85}\\rm{Kr}$\nscience data',
+        'bkg_w_high_kr': 'High-$^{85}\\rm{Kr}$\nscience data',
     }
 
     def __init__(self, axis=None, **kwargs):
