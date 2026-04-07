@@ -119,14 +119,16 @@ class XENONLegend(matplotlib.legend.Legend):
 
     def __init__(
         self, parent, handles, labels,
-        ncol=2,     # number of columns
+        ncols=2,     # number of columns
+        ncol=2,      # number of columns, for compatibility with matplotlib
         bbox_to_anchor=(0.5,1),  # bbox to which the legend will be anchored
         **kwargs
     ):
+        ncols = ncols if ncols != 2 else ncol
         super().__init__(parent,
                          handles,
                          labels,
-                         ncol=ncol,
+                         ncols=ncols,
                          bbox_to_anchor=bbox_to_anchor,
                          **kwargs)
 
