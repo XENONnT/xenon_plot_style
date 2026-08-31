@@ -1,5 +1,6 @@
 import matplotlib
 import matplotlib.axes
+from matplotlib.projections import register_projection
 from matplotlib.offsetbox import OffsetImage, AnchoredOffsetbox, AnnotationBbox
 from PIL import Image
 import sys
@@ -130,15 +131,15 @@ class XENONLegend(matplotlib.legend.Legend):
                          bbox_to_anchor=bbox_to_anchor,
                          **kwargs)
 
-file_name = os.path.basename(__file__).split('.')[0]
-if 'matplotlib.pyplot' in sys.modules.keys():
-    warnings.warn('It looks like "matplotlib.pyplot" has been already initialized. '
-                  'You are risking going down a dark road with no return. '
-                  'Many hours were spent by the elder magician to make this dark '
-                  'art work, but they failed. If you do not want to wander in '
-                  f'their footsteps of doom, make sure you import "{file_name}" ' 
-                  'first before any other module.')
-matplotlib.axes.Axes = XENONAxes
+# file_name = os.path.basename(__file__).split('.')[0]
+# if 'matplotlib.pyplot' in sys.modules.keys():
+#     warnings.warn('It looks like "matplotlib.pyplot" has been already initialized. '
+#                   'You are risking going down a dark road with no return. '
+#                   'Many hours were spent by the elder magician to make this dark '
+#                   'art work, but they failed. If you do not want to wander in '
+#                   f'their footsteps of doom, make sure you import "{file_name}" ' 
+#                   'first before any other module.')
+register_projection(XENONAxes)
 matplotlib.legend.Legend = XENONLegend
 
 def use(style):
